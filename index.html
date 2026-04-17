@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+     <head>
+          <meta charset="UTF-8" />
+          <meta
+               name="viewport"
+               content="width=device-width, initial-scale=1.0"
+          />
+          <title>Larana Ramen</title>
+          <link
+               href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap"
+               rel="stylesheet"
+          />
+          <link
+               rel="stylesheet"
+               href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+          />
+          <style>
+               *,
+               *::before,
+               *::after {
+                    box-sizing: border-box;
+                    margin: 0;
+                    padding: 0;
+               }
+
+               :root {
+                    --bg: #1c1714;
+                    --bg2: #231e1a;
+                    --surface: #2e2720;
+                    --card: #f5f0eb;
+                    --card2: #ede8e2;
+                    --brown: #8b6343;
+                    --brown-light: #a07850;
+                    --brown-btn: #7a5535;
+                    --cream: #f5f0eb;
+                    --text-dark: #1a1209;
+                    --text-muted: #6b5c4e;
+                    --white: #ffffff;
+                    --accent: #c8954a;
+                    --radius: 18px;
+                    --font-en: "Nunito", sans-serif;
+                    --font-display: "Playfair Display", serif;
+                    --font-ar: "Cairo", sans-serif;
+               }
+
+               html {
+                    scroll-behavior: smooth;
+               }
+               body {
+                    background: var(--bg);
+                    font-family: var(--font-en);
+                    color: var(--cream);
+                    min-height: 100vh;
+                    overflow-x: hidden;
+                    background-image:
+                         radial-gradient(
+                              circle at 20% 50%,
+                              rgba(139, 99, 67, 0.04) 0%,
+                              transparent 60%
+                         ),
+                         radial-gradient(
+                              circle at 80% 20%,
+                              rgba(200, 149, 74, 0.03) 0%,
+                              transparent 50%
+                         );
+               }
+
+               [dir="rtl"] body {
+                    font-family: var(--font-ar);
+               }
+               [dir="rtl"] .font-display {
+                    font-family: var(--font-ar);
+                    font-weight: 700;
+               }
+
+               /* NOISE TEXTURE OVERLAY */
+               body::before {
+                    content: "";
+                    position: fixed;
+                    inset: 0;
+                    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+                    pointer-events: none;
+                    z-index: 0;
+                    opacity: 0.6;
+               }
+
+               .page-wrap {
+                    position: relative;
+                    z-index: 1;
+                    max-width: 900px;
+                    margin: 0 auto;
+                    padding: 0 20px 60px;
+               }
+
+               /* HEADER */
+               .site-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 28px 0 20px;
+                    border-bottom: 1px solid rgba(139, 99, 67, 0.3);
+                    margin-bottom: 40px;
+               }
+               .logo-wrap {
+                    display: flex;
+                    align-items: center;
+                    gap: 14px;
+                    flex: 1;
+               }
+               .brand-copy {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+               }
+               .brand-social {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    flex-wrap: wrap;
+               }
+               .social-link {
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--cream);
+                    background: rgba(139, 99, 67, 0.16);
+                    border: 1px solid rgba(139, 99, 67, 0.25);
+                    transition:
+                         transform 0.2s,
+                         background 0.2s,
+                         border-color 0.2s;
+               }
+               .social-link:hover {
+                    transform: translateY(-2px);
+                    background: var(--brown);
+                    border-color: var(--brown);
+               }
+               .logo-icon {
+                    width: 78px;
+                    height: 78px;
+                    border-radius: 50%;
+                    background: var(--brown);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 20px;
+                    overflow: hidden;
+                    border: 4px solid rgba(245, 240, 235, 0.12);
+                    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+               }
+               .logo-icon img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+               }
+               .logo-name {
+                    font-family: "Cormorant Garamond", var(--font-display);
+                    font-size: clamp(30px, 4vw, 40px);
+                    line-height: 0.95;
+                    color: var(--cream);
+                    letter-spacing: 0.02em;
+               }
+               [dir="rtl"] .logo-name {
+                    font-family: var(--font-ar);
+                    font-size: clamp(24px, 4vw, 34px);
+               }
+
+               .lang-toggle {
+                    display: flex;
+                    gap: 2px;
+                    background: var(--surface);
+                    border-radius: 100px;
+                    padding: 3px;
+                    border: 1px solid rgba(139, 99, 67, 0.3);
+               }
+               .lang-btn {
+                    padding: 6px 16px;
+                    border-radius: 100px;
+                    border: none;
+                    cursor: pointer;
+                    font-size: 12px;
+                    font-weight: 700;
+                    letter-spacing: 0.05em;
+                    background: transparent;
+                    color: rgba(245, 240, 235, 0.5);
+                    transition: all 0.2s;
+                    font-family: inherit;
+               }
+               .lang-btn.active {
+                    background: var(--brown);
+                    color: var(--cream);
+               }
+
+               /* SECTION HEADING */
+               .section-title {
+                    font-family: var(--font-display);
+                    font-size: clamp(28px, 5vw, 38px);
+                    color: var(--cream);
+                    margin-bottom: 24px;
+                    letter-spacing: 0.01em;
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+               }
+               [dir="rtl"] .section-title {
+                    font-family: var(--font-ar);
+                    font-size: clamp(24px, 5vw, 34px);
+               }
+               .section-title::after {
+                    content: "";
+                    flex: 1;
+                    height: 1px;
+                    background: linear-gradient(
+                         to right,
+                         rgba(139, 99, 67, 0.5),
+                         transparent
+                    );
+               }
+               [dir="rtl"] .section-title::after {
+                    background: linear-gradient(
+                         to left,
+                         rgba(139, 99, 67, 0.5),
+                         transparent
+                    );
+               }
+
+               /* ── PLATE CARD ── */
+               .plates-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 16px;
+                    margin-bottom: 52px;
+               }
+               @media (max-width: 600px) {
+                    .plates-grid {
+                         grid-template-columns: repeat(2, 1fr);
+                         gap: 12px;
+                    }
+               }
+               @media (max-width: 380px) {
+                    .plates-grid {
+                         grid-template-columns: 1fr;
+                    }
+               }
+
+               .plate-card {
+                    background: var(--card);
+                    border-radius: var(--radius);
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    padding: 16px 14px 14px;
+                    transition:
+                         transform 0.22s,
+                         box-shadow 0.22s;
+                    cursor: default;
+                    position: relative;
+                    overflow: visible;
+               }
+               .plate-card:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+               }
+               .plate-img-wrap {
+                    width: 130px;
+                    height: 190px;
+                    border-radius: 50%;
+                    overflow: hidden;
+                    margin-bottom: 14px;
+                    margin-top: -10px;
+                    border: 3px solid var(--card2);
+                    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+                    flex-shrink: 0;
+                    background: #e8e0d5;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 52px;
+               }
+               @media (max-width: 600px) {
+                    .plate-img-wrap {
+                         width: 100px;
+                         height: 190px;
+                         font-size: 40px;
+                    }
+               }
+               .plate-img-wrap img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+               }
+               .plate-name {
+                    font-family: "Cormorant Garamond", var(--font-display);
+                    font-size: 19px;
+                    font-weight: 700;
+                    color: var(--text-dark);
+                    text-align: center;
+                    margin-bottom: 6px;
+                    line-height: 1.2;
+               }
+               [dir="rtl"] .plate-name {
+                    font-family: var(--font-ar);
+                    font-size: 18px;
+               }
+               .plate-desc {
+                    font-size: 12px;
+                    color: var(--text-muted);
+                    text-align: center;
+                    line-height: 1.5;
+                    margin-bottom: 14px;
+                    flex: 1;
+               }
+               [dir="rtl"] .plate-desc {
+                    font-family: var(--font-ar);
+               }
+               .price-tag {
+                    background: var(--brown-btn);
+                    color: var(--cream);
+                    border-radius: 100px;
+                    padding: 8px 22px;
+                    font-size: 16px;
+                    font-weight: 700;
+                    letter-spacing: 0.01em;
+                    display: flex;
+                    align-items: baseline;
+                    gap: 1px;
+               }
+               .price-tag .sup {
+                    font-size: 11px;
+                    font-weight: 700;
+                    align-self: flex-start;
+                    margin-top: 3px;
+               }
+
+               /* ── DRINK SECTION ── */
+               .drink-section {
+                    margin-bottom: 44px;
+               }
+               .drink-section-label {
+                    font-size: 13px;
+                    font-weight: 700;
+                    letter-spacing: 0.1em;
+                    text-transform: uppercase;
+                    color: var(--accent);
+                    margin-bottom: 14px;
+               }
+               [dir="rtl"] .drink-section-label {
+                    font-family: var(--font-ar);
+                    letter-spacing: 0;
+                    font-size: 14px;
+               }
+
+               /* Swiper container */
+               .drink-swiper {
+                    width: 100%;
+                    padding-bottom: 10px !important;
+                    overflow: hidden;
+               }
+               .drink-swiper .swiper-slide {
+                    width: auto;
+                    height: auto;
+               }
+
+               /* ── DRINK CARD ── */
+               .drink-card {
+                    background: var(--card);
+                    border-radius: 14px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    padding: 14px 12px 12px;
+                    width: 148px;
+                    height: 248px;
+                    transition:
+                         transform 0.2s,
+                         box-shadow 0.2s;
+                    cursor: default;
+               }
+               .drink-card:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+               }
+               .drink-img-wrap {
+
+                    border-radius: 50%;
+                    overflow: hidden;
+                    margin-bottom: 10px;
+                    background: #e0d8ce;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 28px;
+                    flex-shrink: 0;
+               }
+               .drink-img-wrap img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+               }
+               .drink-name {
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: var(--text-dark);
+                    text-align: center;
+                    margin-bottom: 4px;
+                    line-height: 1.2;
+                    min-height: 32px;
+                    line-clamp: 2;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+               }
+               [dir="rtl"] .drink-name {
+                    font-family: var(--font-ar);
+               }
+               .drink-desc {
+                    font-size: 10.5px;
+                    color: var(--text-muted);
+                    text-align: center;
+                    line-height: 1.4;
+                    margin-bottom: 10px;
+                    flex: 1;
+                    line-clamp: 3;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+               }
+               [dir="rtl"] .drink-desc {
+                    font-family: var(--font-ar);
+               }
+               .drink-price {
+                    background: var(--brown-btn);
+                    color: var(--cream);
+                    border-radius: 100px;
+                    padding: 6px 16px;
+                    font-size: 14px;
+                    font-weight: 700;
+                    display: flex;
+                    align-items: baseline;
+                    gap: 1px;
+               }
+               .drink-price .sup {
+                    font-size: 10px;
+                    align-self: flex-start;
+                    margin-top: 2px;
+               }
+
+               .card-image-wrap {
+                    width: 100%;
+                    aspect-ratio: 1 / 1;
+                    border-radius: 16px;
+                    overflow: hidden;
+                    margin-bottom: 14px;
+                    background: transparent;
+                    box-shadow: none;
+               }
+               .card-image-wrap img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+               }
+               .drink-card .card-image-wrap {
+                    aspect-ratio: 9 / 16;
+                    height: 160px;
+                    border-radius: 12px;
+                    flex-shrink: 0;
+               }
+
+               /* Swiper nav arrows */
+               .drink-carousel {
+                    display: grid;
+                    grid-template-columns: 34px minmax(0, 1fr) 34px;
+                    align-items: center;
+                    gap: 10px;
+               }
+               @media (max-width: 640px) {
+                    .drink-carousel {
+                         grid-template-columns: 30px minmax(0, 1fr) 30px;
+                         gap: 8px;
+                    }
+               }
+               .swiper-btn-prev,
+               .swiper-btn-next {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 50%;
+                    background: var(--brown);
+                    border: none;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--cream);
+                    transition:
+                         background 0.18s,
+                         transform 0.18s;
+                    flex-shrink: 0;
+                    padding: 0;
+               }
+               .swiper-btn-prev svg,
+               .swiper-btn-next svg {
+                    width: 18px;
+                    height: 18px;
+                    display: block;
+               }
+               .swiper-btn-prev:hover,
+               .swiper-btn-next:hover {
+                    background: var(--brown-light);
+                    transform: translateY(-1px);
+               }
+               .swiper-nav {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+               }
+
+               /* FOOTER */
+               .site-footer {
+                    border-top: 1px solid rgba(139, 99, 67, 0.3);
+                    margin-top: 20px;
+                    padding-top: 22px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 32px;
+                    flex-wrap: wrap;
+               }
+               .footer-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 12px;
+                    color: rgba(245, 240, 235, 0.6);
+               }
+               .footer-item svg {
+                    opacity: 0.5;
+               }
+
+               /* Hide lang */
+               [data-lang] {
+                    display: none;
+               }
+               [data-lang].show {
+                    display: block;
+               }
+               .inline-lang {
+                    display: none;
+               }
+               .inline-lang.show {
+                    display: inline;
+               }
+
+               /* Swiper pagination dots */
+               .swiper-pagination-bullet {
+                    background: var(--brown) !important;
+                    opacity: 0.4;
+               }
+               .swiper-pagination-bullet-active {
+                    opacity: 1 !important;
+               }
+
+               .thick-arrow {
+                    width: 20px;
+                    height: 20px;
+                    display: block;
+               }
+          </style>
+     </head>
+     <body>
+          <div class="page-wrap">
+               <!-- HEADER -->
+               <header class="site-header">
+                    <div class="logo-wrap">
+                         <div class="logo-icon">
+                              <img
+                                   src="https://i.pinimg.com/1200x/f0/1e/90/f01e9037d01573096433bffac0d64f44.jpg"
+                                   alt="Larana Ramen logo"
+                              />
+                         </div>
+                         <div class="brand-copy">
+                              <span class="logo-name">Larana Ramen</span>
+                              <div
+                                   class="brand-social"
+                                   aria-label="Social media links"
+                              >
+                                   <a
+                                        class="social-link"
+                                        href="https://instagram.com"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        aria-label="Instagram"
+                                   >
+                                        <svg
+                                             width="15"
+                                             height="15"
+                                             viewBox="0 0 24 24"
+                                             fill="none"
+                                        >
+                                             <rect
+                                                  x="3"
+                                                  y="3"
+                                                  width="18"
+                                                  height="18"
+                                                  rx="5"
+                                                  stroke="currentColor"
+                                                  stroke-width="2"
+                                             />
+                                             <circle
+                                                  cx="12"
+                                                  cy="12"
+                                                  r="4"
+                                                  stroke="currentColor"
+                                                  stroke-width="2"
+                                             />
+                                             <circle
+                                                  cx="17.5"
+                                                  cy="6.5"
+                                                  r="1.2"
+                                                  fill="currentColor"
+                                             />
+                                        </svg>
+                                   </a>
+                                   <a
+                                        class="social-link"
+                                        href="https://facebook.com"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        aria-label="Facebook"
+                                   >
+                                        <svg
+                                             width="15"
+                                             height="15"
+                                             viewBox="0 0 24 24"
+                                             fill="none"
+                                        >
+                                             <path
+                                                  d="M14 8.5V7a2 2 0 0 1 2-2h2"
+                                                  stroke="currentColor"
+                                                  stroke-width="2"
+                                                  stroke-linecap="round"
+                                             />
+                                             <path
+                                                  d="M12 12h4"
+                                                  stroke="currentColor"
+                                                  stroke-width="2"
+                                                  stroke-linecap="round"
+                                             />
+                                             <path
+                                                  d="M14 12V21"
+                                                  stroke="currentColor"
+                                                  stroke-width="2"
+                                                  stroke-linecap="round"
+                                             />
+                                             <path
+                                                  d="M9 21V10.5A3.5 3.5 0 0 1 12.5 7H18"
+                                                  stroke="currentColor"
+                                                  stroke-width="2"
+                                                  stroke-linecap="round"
+                                             />
+                                        </svg>
+                                   </a>
+                                   <a
+                                        class="social-link"
+                                        href="https://wa.me/"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        aria-label="WhatsApp"
+                                   >
+                                        <svg
+                                             width="15"
+                                             height="15"
+                                             viewBox="0 0 24 24"
+                                             fill="none"
+                                        >
+                                             <path
+                                                  d="M12 21a9 9 0 1 0-7.74-4.41L3 21l4.57-1.22A9 9 0 0 0 12 21Z"
+                                                  stroke="currentColor"
+                                                  stroke-width="2"
+                                                  stroke-linejoin="round"
+                                             />
+                                             <path
+                                                  d="M9.6 8.5c.2-.5.4-.6.8-.6h.7c.2 0 .5.1.6.4l.9 2c.1.2.1.5-.1.7l-.6.7c-.1.2-.2.4-.1.7.3.5.9 1.4 1.8 2.2.9.8 1.9 1.3 2.4 1.5.3.1.5 0 .7-.1l.7-.6c.2-.2.5-.2.7-.1l2 1c.3.1.4.4.4.6v.7c0 .4-.1.6-.6.8-.4.1-1.2.2-2.2-.1-1.1-.3-2.9-1.2-4.9-3.2s-2.9-3.8-3.2-4.9c-.3-1-.2-1.8-.1-2.2Z"
+                                                  stroke="currentColor"
+                                                  stroke-width="1.8"
+                                                  stroke-linejoin="round"
+                                             />
+                                        </svg>
+                                   </a>
+                              </div>
+                         </div>
+                    </div>
+                    <div class="lang-toggle">
+                         <button
+                              class="lang-btn active"
+                              onclick="setLang('en')"
+                         >
+                              EN
+                         </button>
+                         <button class="lang-btn" onclick="setLang('ar')">
+                              AR
+                         </button>
+                    </div>
+               </header>
+
+               <!-- ═══════════════════════════════ RAMEN ═══════════════════════════════ -->
+               <section id="sec-ramen">
+                    <h2 class="section-title font-display">
+                         <span data-lang="en" class="show">Ramen</span>
+                         <span data-lang="ar">رامن</span>
+                    </h2>
+                    <div class="plates-grid" id="platesGrid"></div>
+               </section>
+
+               <!-- ═══════════════════════════════ BEVERAGES ═══════════════════════════════ -->
+               <section id="sec-drinks">
+                    <h2 class="section-title font-display">
+                         <span data-lang="en" class="show">Beverages</span>
+                         <span data-lang="ar">المشروبات</span>
+                    </h2>
+                    <div id="drinksContainer"></div>
+               </section>
+
+               <!-- FOOTER -->
+               <footer class="site-footer">
+                    <div class="footer-item">
+                         <svg
+                              width="14"
+                              height="14"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                         >
+                              <rect
+                                   x="3"
+                                   y="5"
+                                   width="18"
+                                   height="14"
+                                   rx="2"
+                                   stroke="currentColor"
+                                   stroke-width="2"
+                              />
+                              <path
+                                   d="M3 7l9 6 9-6"
+                                   stroke="currentColor"
+                                   stroke-width="2"
+                              />
+                         </svg>
+                         larana@email.com
+                    </div>
+                    <div class="footer-item">
+                         <svg
+                              width="14"
+                              height="14"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                         >
+                              <path
+                                   d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"
+                                   stroke="currentColor"
+                                   stroke-width="2"
+                              />
+                              <line
+                                   x1="12"
+                                   y1="8"
+                                   x2="12"
+                                   y2="12"
+                                   stroke="currentColor"
+                                   stroke-width="2"
+                                   stroke-linecap="round"
+                              />
+                              <circle
+                                   cx="12"
+                                   cy="16"
+                                   r="1"
+                                   fill="currentColor"
+                              />
+                         </svg>
+                         0335-0965617
+                    </div>
+                    <div class="footer-item">
+                         <svg
+                              width="14"
+                              height="14"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                         >
+                              <path
+                                   d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                                   stroke="currentColor"
+                                   stroke-width="2"
+                              />
+                              <circle
+                                   cx="12"
+                                   cy="9"
+                                   r="2.5"
+                                   stroke="currentColor"
+                                   stroke-width="2"
+                              />
+                         </svg>
+                         123 Anywhere St., Any City
+                    </div>
+               </footer>
+          </div>
+
+          <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+          <script>
+               /* ═══════════════════════════════════════════════════════
+   DATA OBJECT
+═══════════════════════════════════════════════════════ */
+               const MENU = {
+                    plates: [
+                         {
+                              emoji: "🍜",
+                              en: {
+                                   name: "Shio Ramen",
+                                   desc: "Light sea-based broth with delicate umami",
+                              },
+                              ar: {
+                                   name: "شيو رامن",
+                                   desc: "مرق بحري خفيف برائحة أومامي لطيفة",
+                              },
+                              price: "28.000",
+                         },
+                         {
+                              emoji: "🫙",
+                              en: {
+                                   name: "Shoyu Ramen",
+                                   desc: "Chicken broth with spices and soy sauce",
+                              },
+                              ar: {
+                                   name: "شويو رامن",
+                                   desc: "مرق دجاج مع التوابل وصلصة الصويا",
+                              },
+                              price: "30.000",
+                         },
+                         {
+                              emoji: "🍲",
+                              en: {
+                                   name: "Miso Ramen",
+                                   desc: "Miso paste lends a savory flavor to the broth",
+                              },
+                              ar: {
+                                   name: "ميسو رامن",
+                                   desc: "معجون ميسو يضفي نكهة لذيذة على المرق",
+                              },
+                              price: "25.000",
+                         },
+                         {
+                              emoji: "🥚",
+                              en: {
+                                   name: "Tonkotsu Ramen",
+                                   desc: "Rich white pork broth with a thick texture",
+                              },
+                              ar: {
+                                   name: "تونكوتسو رامن",
+                                   desc: "مرق لحم خنزير أبيض كثيف القوام",
+                              },
+                              price: "32.000",
+                         },
+                         {
+                              emoji: "🌶️",
+                              en: {
+                                   name: "Ramen Kobe",
+                                   desc: "Beef slices with pickled radish and chives",
+                              },
+                              ar: {
+                                   name: "رامن كوبي",
+                                   desc: "شرائح لحم مع الفجل المخلل والكراث",
+                              },
+                              price: "28.000",
+                         },
+                         {
+                              emoji: "🧀",
+                              en: {
+                                   name: "Hakodate Ramen",
+                                   desc: "Cheese powder as a unique flavoring for the broth",
+                              },
+                              ar: {
+                                   name: "هاكوداتي رامن",
+                                   desc: "مسحوق الجبن نكهة فريدة لمرق الرامن",
+                              },
+                              price: "27.000",
+                         },
+                         {
+                              emoji: "🌿",
+                              en: {
+                                   name: "Vegetarian Ramen",
+                                   desc: "Mushroom and kombu broth with tofu and seasonal greens",
+                              },
+                              ar: {
+                                   name: "رامن نباتي",
+                                   desc: "مرق فطر وكومبو مع توفو والخضروات الموسمية",
+                              },
+                              price: "24.000",
+                         },
+                         {
+                              emoji: "🦐",
+                              en: {
+                                   name: "Spicy Seafood Ramen",
+                                   desc: "Shrimp and clams in a fiery miso-based broth",
+                              },
+                              ar: {
+                                   name: "رامن مأكولات بحرية حارة",
+                                   desc: "روبيان وبلح البحر في مرق ميسو حار",
+                              },
+                              price: "35.000",
+                         },
+                         {
+                              emoji: "🍗",
+                              en: {
+                                   name: "Teriyaki Chicken Ramen",
+                                   desc: "Glazed teriyaki chicken on a rich shoyu broth",
+                              },
+                              ar: {
+                                   name: "رامن دجاج تيرياكي",
+                                   desc: "دجاج تيرياكي مزجج على مرق شويو غني",
+                              },
+                              price: "29.000",
+                         },
+                    ],
+
+                    beverages: [
+                         {
+                              id: "hot",
+                              en: { category: "Hot Drinks" },
+                              ar: { category: "المشروبات الساخنة" },
+                              items: [
+                                   {
+                                        emoji: "☕",
+                                        en: {
+                                             name: "Matcha Latte",
+                                             desc: "ceremonial grade matcha with steamed milk",
+                                        },
+                                        ar: {
+                                             name: "ماتشا لاتيه",
+                                             desc: "ماتشا درجة احتفالية مع الحليب المبخر",
+                                        },
+                                        price: "13.000",
+                                   },
+                                   {
+                                        emoji: "🍵",
+                                        en: {
+                                             name: "Hojicha Tea",
+                                             desc: "roasted green tea, warm and earthy",
+                                        },
+                                        ar: {
+                                             name: "هوجيتشا",
+                                             desc: "شاي أخضر محمص، دافئ وترابي",
+                                        },
+                                        price: "10.000",
+                                   },
+                                   {
+                                        emoji: "☕",
+                                        en: {
+                                             name: "Black Coffee",
+                                             desc: "single-origin pour-over, bold and clean",
+                                        },
+                                        ar: {
+                                             name: "قهوة سوداء",
+                                             desc: "قهوة أحادية المصدر، قوية ونقية",
+                                        },
+                                        price: "9.000",
+                                   },
+                                   {
+                                        emoji: "🧉",
+                                        en: {
+                                             name: "Genmaicha",
+                                             desc: "green tea blended with roasted brown rice",
+                                        },
+                                        ar: {
+                                             name: "جينمايتشا",
+                                             desc: "شاي أخضر ممزوج بالأرز البني المحمص",
+                                        },
+                                        price: "11.000",
+                                   },
+                                   {
+                                        emoji: "🫖",
+                                        en: {
+                                             name: "Yuzu Honey Tea",
+                                             desc: "sweet yuzu citrus with warm honey",
+                                        },
+                                        ar: {
+                                             name: "شاي يوزو عسل",
+                                             desc: "حمضيات اليوزو الحلوة مع العسل الدافئ",
+                                        },
+                                        price: "12.000",
+                                   },
+                              ],
+                         },
+                         {
+                              id: "cold",
+                              en: { category: "Cold Drinks" },
+                              ar: { category: "المشروبات الباردة" },
+                              items: [
+                                   {
+                                        emoji: "🍋",
+                                        en: {
+                                             name: "Lemon Tea",
+                                             desc: "iced tea with fresh lemon",
+                                        },
+                                        ar: {
+                                             name: "شاي الليمون",
+                                             desc: "شاي مثلج مع الليمون الطازج",
+                                        },
+                                        price: "12.000",
+                                   },
+                                   {
+                                        emoji: "🍊",
+                                        en: {
+                                             name: "Orange Juice",
+                                             desc: "fresh and delicious orange juice",
+                                        },
+                                        ar: {
+                                             name: "عصير البرتقال",
+                                             desc: "عصير برتقال طازج ولذيذ",
+                                        },
+                                        price: "15.000",
+                                   },
+                                   {
+                                        emoji: "🥤",
+                                        en: {
+                                             name: "Lemon Squash",
+                                             desc: "fresh lemon squash with soda",
+                                        },
+                                        ar: {
+                                             name: "ليمون سكواش",
+                                             desc: "ليمون سكواش طازج مع الصودا",
+                                        },
+                                        price: "14.000",
+                                   },
+                                   {
+                                        emoji: "🍫",
+                                        en: {
+                                             name: "Iced Chocolate",
+                                             desc: "iced chocolate with cream",
+                                        },
+                                        ar: {
+                                             name: "شوكولاتة مثلجة",
+                                             desc: "شوكولاتة مثلجة مع الكريمة",
+                                        },
+                                        price: "15.000",
+                                   },
+                                   {
+                                        emoji: "🧃",
+                                        en: {
+                                             name: "Yuzu Lemonade",
+                                             desc: "tangy yuzu citrus with sparkling water",
+                                        },
+                                        ar: {
+                                             name: "ليمونادة يوزو",
+                                             desc: "حمضيات اليوزو الحامضة مع الماء الفوار",
+                                        },
+                                        price: "13.000",
+                                   },
+                                   {
+                                        emoji: "🥛",
+                                        en: {
+                                             name: "Strawberry Milk",
+                                             desc: "fresh strawberry blended with cold milk",
+                                        },
+                                        ar: {
+                                             name: "حليب الفراولة",
+                                             desc: "فراولة طازجة ممزوجة بالحليب البارد",
+                                        },
+                                        price: "14.000",
+                                   },
+                              ],
+                         },
+                         {
+                              id: "specialty",
+                              en: { category: "Specialty & Smoothies" },
+                              ar: { category: "المشروبات الخاصة والعصائر" },
+                              items: [
+                                   {
+                                        emoji: "🌸",
+                                        en: {
+                                             name: "Sakura Soda",
+                                             desc: "cherry blossom syrup with sparkling water",
+                                        },
+                                        ar: {
+                                             name: "سودا الساكورا",
+                                             desc: "شراب أزهار الكرز مع الماء الفوار",
+                                        },
+                                        price: "16.000",
+                                   },
+                                   {
+                                        emoji: "🍵",
+                                        en: {
+                                             name: "Matcha Smoothie",
+                                             desc: "matcha, banana, almond milk blend",
+                                        },
+                                        ar: {
+                                             name: "سموذي ماتشا",
+                                             desc: "ماتشا مع الموز وحليب اللوز",
+                                        },
+                                        price: "17.000",
+                                   },
+                                   {
+                                        emoji: "🫐",
+                                        en: {
+                                             name: "Blue Berry Blast",
+                                             desc: "mixed berries, yogurt, honey",
+                                        },
+                                        ar: {
+                                             name: "بلو بيري بلاست",
+                                             desc: "توت مشكل مع الزبادي والعسل",
+                                        },
+                                        price: "16.000",
+                                   },
+                                   {
+                                        emoji: "🥭",
+                                        en: {
+                                             name: "Mango Lassi",
+                                             desc: "ripe mango, yogurt, cardamom",
+                                        },
+                                        ar: {
+                                             name: "لاسي المانجو",
+                                             desc: "مانجو ناضجة مع الزبادي والهيل",
+                                        },
+                                        price: "15.000",
+                                   },
+                                   {
+                                        emoji: "🍑",
+                                        en: {
+                                             name: "Peach Fizz",
+                                             desc: "fresh peach purée with ginger ale",
+                                        },
+                                        ar: {
+                                             name: "فيز الخوخ",
+                                             desc: "بيوريه الخوخ الطازج مع الزنجبيل",
+                                        },
+                                        price: "14.000",
+                                   },
+                              ],
+                         },
+                    ],
+               };
+
+               const PLATE_IMAGES = [
+                    "https://i.pinimg.com/webp85/1200x/39/bd/92/39bd92e435dfc608fdf33d60ee673b74.webp",
+                    "https://i.pinimg.com/736x/8c/38/7e/8c387e962839b00345a634e412275f44.jpg",
+                    "https://i.pinimg.com/1200x/6a/42/16/6a42166aabb27650ecdb208aceff60da.jpg",
+                    "https://i.pinimg.com/webp85/1200x/66/69/aa/6669aa09bc7baabaf050f80c86416806.webp",
+                    "https://i.pinimg.com/736x/c6/d2/fa/c6d2fa717b7acac36be2ff376ea95107.jpg",
+                    "https://i.pinimg.com/736x/4f/6e/d7/4f6ed7b025702ff9562b43f0ec5d1bc9.jpg",
+               ];
+
+               function makeDrinkArt(title, backgroundA, backgroundB, accent) {
+                    const svg = `
+                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+                              <defs>
+                                   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="${backgroundA}"/>
+                                        <stop offset="100%" stop-color="${backgroundB}"/>
+                                   </linearGradient>
+                              </defs>
+                              <rect width="400" height="260" rx="26" fill="url(#bg)"/>
+                              <circle cx="320" cy="54" r="34" fill="rgba(255,255,255,0.16)"/>
+                              <circle cx="56" cy="54" r="18" fill="rgba(255,255,255,0.12)"/>
+                              <ellipse cx="200" cy="188" rx="120" ry="44" fill="rgba(0,0,0,0.16)"/>
+                              <path d="M134 118h132l-18 84c-3 14-16 24-30 24h-36c-14 0-27-10-30-24l-18-84Z" fill="#fff7ef"/>
+                              <path d="M146 124h108l-14 64c-3 11-13 19-25 19h-30c-12 0-22-8-25-19l-14-64Z" fill="${accent}" opacity="0.85"/>
+                              <path d="M160 92c0-10 8-18 18-18h44c10 0 18 8 18 18v10h-80V92Z" fill="#fff7ef"/>
+                              <path d="M268 132c20 0 34 12 34 28s-14 28-34 28" stroke="#fff7ef" stroke-width="16" stroke-linecap="round"/>
+                              <circle cx="194" cy="74" r="10" fill="#fff7ef" opacity="0.75"/>
+                              <circle cx="220" cy="66" r="7" fill="#fff7ef" opacity="0.55"/>
+                              <text x="200" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#fff7ef" letter-spacing="1">${title}</text>
+                         </svg>`;
+                    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+               }
+
+               const DRINK_IMAGES = {
+                    hot: [
+                         "https://i.pinimg.com/webp85/1200x/2e/a8/f9/2ea8f9ab591c7ced6f10d3c8bd13a5fe.webp",
+                         "https://i.pinimg.com/736x/52/b9/cb/52b9cb72c1e5d5f46450ab94c3ff1465.jpg",
+                         "https://i.pinimg.com/736x/81/ea/9a/81ea9a28dc0fb036ed20a2357b0fbfde.jpg",
+                         "https://i.pinimg.com/736x/89/1d/fb/891dfb414cf1495b58ed10d89c7cb51f.jpg",
+                         "https://i.pinimg.com/736x/5f/08/00/5f08006f46ecef33095d028f84cc5e65.jpg",
+                    ],
+                    cold: [
+                         "https://i.pinimg.com/736x/87/fe/3f/87fe3f9f2382a6e1846e924d79e88413.jpg",
+                         "https://i.pinimg.com/736x/7f/76/b1/7f76b151abc66f2087853566ba320cfe.jpg",
+                         "https://i.pinimg.com/webp85/1200x/2e/a8/f9/2ea8f9ab591c7ced6f10d3c8bd13a5fe.webp",
+                         "https://i.pinimg.com/736x/52/b9/cb/52b9cb72c1e5d5f46450ab94c3ff1465.jpg",
+                         "https://i.pinimg.com/736x/81/ea/9a/81ea9a28dc0fb036ed20a2357b0fbfde.jpg",
+                         "https://i.pinimg.com/736x/89/1d/fb/891dfb414cf1495b58ed10d89c7cb51f.jpg",
+                    ],
+                    specialty: [
+                         "https://i.pinimg.com/736x/5f/08/00/5f08006f46ecef33095d028f84cc5e65.jpg",
+                         "https://i.pinimg.com/736x/87/fe/3f/87fe3f9f2382a6e1846e924d79e88413.jpg",
+                         "https://i.pinimg.com/736x/7f/76/b1/7f76b151abc66f2087853566ba320cfe.jpg",
+                         "https://i.pinimg.com/webp85/1200x/2e/a8/f9/2ea8f9ab591c7ced6f10d3c8bd13a5fe.webp",
+                         "https://i.pinimg.com/736x/52/b9/cb/52b9cb72c1e5d5f46450ab94c3ff1465.jpg",
+                    ],
+               };
+
+               /* ═══════════════════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════════════════ */
+               let currentLang = "en";
+
+               function formatPrice(p) {
+                    const main = String(p).split(".")[0];
+                    return `<span class="sup">$</span>${main}`;
+               }
+
+               function arrowIcon(direction) {
+                    const path =
+                         direction === "left"
+                              ? "M15 5l-7 7 7 7M8 12h13"
+                              : "M9 5l7 7-7 7M2 12h13";
+                    return `<svg class="thick-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="${path}" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+               }
+
+               function renderPlates() {
+                    const grid = document.getElementById("platesGrid");
+                    grid.innerHTML = MENU.plates
+                         .map(
+                              (p, index) => `
+    <div class="plate-card">
+      <div class="card-image-wrap">
+        <img src="${PLATE_IMAGES[index % PLATE_IMAGES.length]}" alt="${p.en.name}">
+      </div>
+      <div class="plate-name font-display" data-en="${p.en.name}" data-ar="${p.ar.name}">${p[currentLang].name}</div>
+      <div class="plate-desc" data-en="${p.en.desc}" data-ar="${p.ar.desc}">${p[currentLang].desc}</div>
+      <div class="price-tag">${formatPrice(p.price)}</div>
+    </div>
+  `,
+                         )
+                         .join("");
+               }
+
+               let swiperInstances = [];
+
+               function renderDrinks() {
+                    swiperInstances.forEach((s) => s.destroy && s.destroy());
+                    swiperInstances = [];
+
+                    const container =
+                         document.getElementById("drinksContainer");
+                    container.innerHTML = MENU.beverages
+                         .map(
+                              (cat, ci) => `
+                                                  <div class="drink-section">
+               <div class="drink-section-label" data-en="${cat.en.category}" data-ar="${cat.ar.category}">
+                    ${cat[currentLang].category}
+               </div>
+               <div class="drink-carousel">
+                    <button class="swiper-btn-prev" data-swiper="${cat.id}" type="button" aria-label="Previous slide">${arrowIcon("left")}</button>
+                    <div class="swiper drink-swiper" id="swiper-${cat.id}">
+                         <div class="swiper-wrapper">
+                              ${cat.items
+                                   .map(
+                                        (item, itemIndex) => `
+                                   <div class="swiper-slide">
+                                        <div class="drink-card">
+                                             <div class="card-image-wrap">
+                                                  <img src="${DRINK_IMAGES[cat.id][itemIndex % DRINK_IMAGES[cat.id].length]}" alt="${item.en.name}">
+                                             </div>
+                                             <div class="drink-name" data-en="${item.en.name}" data-ar="${item.ar.name}">${item[currentLang].name}</div>
+                                             <div class="drink-desc" data-en="${item.en.desc}" data-ar="${item.ar.desc}">${item[currentLang].desc}</div>
+                                             <div class="drink-price">${formatPrice(item.price)}</div>
+                                        </div>
+                                   </div>
+                              `,
+                                   )
+                                   .join("")}
+                         </div>
+                    </div>
+                    <button class="swiper-btn-next" data-swiper="${cat.id}" type="button" aria-label="Next slide">${arrowIcon("right")}</button>
+               </div>
+          </div>
+  `,
+                         )
+                         .join("");
+
+                    // Init swipers after DOM
+                    setTimeout(() => {
+                         MENU.beverages.forEach((cat) => {
+                              const isRtl = currentLang === "ar";
+                              const sw = new Swiper(`#swiper-${cat.id}`, {
+                                   slidesPerView: "auto",
+                                   spaceBetween: 12,
+                                   freeMode: true,
+                                   grabCursor: true,
+                                   dir: isRtl ? "rtl" : "ltr",
+                                   navigation: {
+                                        nextEl: `[data-swiper="${cat.id}"].swiper-btn-next`,
+                                        prevEl: `[data-swiper="${cat.id}"].swiper-btn-prev`,
+                                   },
+                              });
+                              swiperInstances.push(sw);
+
+                              // Manual nav
+                              document
+                                   .querySelector(
+                                        `[data-swiper="${cat.id}"].swiper-btn-next`,
+                                   )
+                                   .addEventListener("click", () =>
+                                        sw.slideNext(),
+                                   );
+                              document
+                                   .querySelector(
+                                        `[data-swiper="${cat.id}"].swiper-btn-prev`,
+                                   )
+                                   .addEventListener("click", () =>
+                                        sw.slidePrev(),
+                                   );
+                         });
+                    }, 50);
+               }
+
+               /* ═══════════════════════════════════════════════════════
+   LANGUAGE SWITCH
+═══════════════════════════════════════════════════════ */
+               function setLang(lang) {
+                    currentLang = lang;
+                    const html = document.documentElement;
+                    html.lang = lang;
+                    html.dir = lang === "ar" ? "rtl" : "ltr";
+
+                    // Toggle lang-btn active
+                    document.querySelectorAll(".lang-btn").forEach((b) => {
+                         b.classList.toggle(
+                              "active",
+                              b.textContent.trim().toLowerCase() === lang,
+                         );
+                    });
+
+                    // Toggle visible [data-lang] spans
+                    document.querySelectorAll("[data-lang]").forEach((el) => {
+                         el.classList.toggle("show", el.dataset.lang === lang);
+                    });
+
+                    // Update all [data-en][data-ar] elements in-place
+                    document
+                         .querySelectorAll("[data-en][data-ar]")
+                         .forEach((el) => {
+                              el.textContent = el.dataset[lang];
+                         });
+
+                    // Flip swiper nav arrows for RTL
+                    document
+                         .querySelectorAll(".swiper-btn-prev")
+                         .forEach((btn) => {
+                              btn.innerHTML =
+                                   lang === "ar"
+                                        ? arrowIcon("right")
+                                        : arrowIcon("left");
+                         });
+                    document
+                         .querySelectorAll(".swiper-btn-next")
+                         .forEach((btn) => {
+                              btn.innerHTML =
+                                   lang === "ar"
+                                        ? arrowIcon("left")
+                                        : arrowIcon("right");
+                         });
+
+                    // Re-init swipers for RTL direction
+                    swiperInstances.forEach((sw) => {
+                         if (sw.params) {
+                              sw.changeDirection && sw.update();
+                         }
+                    });
+
+                    // Update drink section labels (rendered via JS, not data-attr)
+                    document
+                         .querySelectorAll(".drink-section-label")
+                         .forEach((el) => {
+                              el.textContent = el.dataset[lang];
+                         });
+               }
+
+               /* ═══════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════ */
+               renderPlates();
+               renderDrinks();
+          </script>
+     </body>
+</html>
